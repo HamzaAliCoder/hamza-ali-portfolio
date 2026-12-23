@@ -1,12 +1,23 @@
 import type { ReactNode } from "react";
 import { COURSES, EDUCATION, EMAIL, JOBS, LINKS, SKILLS } from "./content";
-import { AgentsFigure, LeakageFigure, RedactionFigure } from "./figures";
+import { Heading, StatusBar } from "./Chrome";
+import { Editor } from "./Editor";
+import { CodeField, Portrait } from "./Hero";
+import { AgentsFigure, LeakageFigure } from "./Research";
+import { Terminal } from "./Terminal";
 
 const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
   <a href={href} target="_blank" rel="noopener noreferrer">
     {children}
   </a>
 );
+
+const SYSTEM = [
+  ["React PWA", "TypeScript, Vite, maps"],
+  ["Nginx", "HTTPS on AWS Lightsail"],
+  ["Express API", "40+ modules, Socket.IO, Stripe"],
+  ["MongoDB Atlas", "Accounts, requests, matches"],
+];
 
 const Entries = ({ items }: { items: typeof JOBS }) => (
   <ol className="entries">
@@ -48,8 +59,9 @@ export default function App() {
       </header>
 
       <main id="main">
-        <section className="hero">
-          <div>
+        <div className="hero">
+          <CodeField />
+          <div className="hero-text">
             <h1>I build software, and research how to make AI reliable.</h1>
             <p className="lead">
               I’m Hamza Ali, a software engineer and AI researcher in Manchester. I have three years of commercial
@@ -64,11 +76,12 @@ export default function App() {
               </a>
             </p>
           </div>
-          <img src="/portrait.webp" width="720" height="900" alt="Hamza Ali" fetchPriority="high" />
-        </section>
+          <Portrait />
+          <Terminal />
+        </div>
 
         <section id="work">
-          <h2>Work</h2>
+          <Heading>Work</Heading>
 
           <article className="wide">
             <div className="intro">
@@ -90,6 +103,14 @@ export default function App() {
                 </p>
               </div>
             </div>
+            <ol className="system" aria-label="How the platform is put together">
+              {SYSTEM.map(([name, detail]) => (
+                <li key={name}>
+                  <strong>{name}</strong>
+                  <span>{detail}</span>
+                </li>
+              ))}
+            </ol>
             <img
               className="shot"
               src="/mhm.webp"
@@ -100,7 +121,7 @@ export default function App() {
             />
           </article>
 
-          <article className="pair">
+          <article className="verileak">
             <div>
               <h3>VeriLeak</h3>
               <p>
@@ -118,7 +139,7 @@ export default function App() {
                 <Ext href={LINKS.verileakPypi}>PyPI</Ext>
               </p>
             </div>
-            <RedactionFigure />
+            <Editor />
           </article>
 
           <div className="minor">
@@ -146,7 +167,7 @@ export default function App() {
         </section>
 
         <section id="research">
-          <h2>Research</h2>
+          <Heading>Research</Heading>
           <p className="section-lead">
             I work on multi-agent systems, trustworthy and explainable AI, and the engineering around them.
           </p>
@@ -200,18 +221,18 @@ export default function App() {
         </section>
 
         <section id="experience">
-          <h2>Experience</h2>
+          <Heading>Experience</Heading>
           <Entries items={JOBS} />
         </section>
 
         <section id="education">
-          <h2>Education</h2>
+          <Heading>Education</Heading>
           <Entries items={EDUCATION} />
         </section>
 
         <section id="skills">
-          <h2>Skills</h2>
-          <dl className="skills">
+          <Heading>Skills</Heading>
+          <dl className="skills window">
             {SKILLS.map(([k, v]) => (
               <div key={k}>
                 <dt>{k}</dt>
@@ -231,7 +252,7 @@ export default function App() {
         </section>
 
         <section id="contact" className="contact">
-          <h2>Contact</h2>
+          <Heading>Contact</Heading>
           <p>
             I’m interested in software, AI and research engineering roles in the UK, and in funded PhD opportunities.
           </p>
@@ -246,6 +267,7 @@ export default function App() {
           </p>
         </section>
       </main>
+      <StatusBar />
     </>
   );
 }
