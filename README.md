@@ -1,27 +1,19 @@
-# Hamza Ali – Developer Portfolio
+# Hamza Ali: portfolio
 
-A modern and responsive personal portfolio website showcasing my projects, skills, and experience as a Software Engineer.
+Source for [hamza-ali-portfolio.vercel.app](https://hamza-ali-portfolio.vercel.app/).
 
-Built using **React, TypeScript, and Vite**, this portfolio highlights my work in full-stack development, backend APIs, and scalable web applications.
+React, TypeScript and Vite with plain CSS. The build prerenders the page to HTML, so it can be read without JavaScript, then React takes over for the three interactive figures.
 
-## 🚀 Features
+```sh
+npm install
+npm run dev      # local development
+npm run build    # type-check, build and prerender into dist/
+npm run lint
+```
 
-- Modern responsive design
-- Smooth scrolling navigation
-- Animated UI sections with Framer Motion
-- Projects showcase
-- Education & experience timeline
-- Contact section
-- Clean and minimal UI
+- `src/content.ts`: links, jobs, education, skills and courses
+- `src/App.tsx`: page layout and project text
+- `src/figures.tsx`: interactive figures for the two papers and VeriLeak
+- `scripts/prerender.mjs`: writes the rendered page into `dist/index.html`
 
-## 🛠 Tech Stack
-
-- React
-- TypeScript
-- Vite
-- Styled Components
-- Framer Motion
-- React Scroll
-- React Icons
-
-## 📂 Project Structure
+Pushes to `main` deploy to Vercel.

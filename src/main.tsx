@@ -1,10 +1,17 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './App';
-import './index.css';
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import App from "./App";
+import "@fontsource-variable/schibsted-grotesk/index.css";
+import "@fontsource-variable/source-serif-4/index.css";
+import "./index.css";
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
+const root = document.getElementById("root")!;
+const app = (
+  <StrictMode>
     <App />
-  </React.StrictMode>
+  </StrictMode>
 );
+
+// The production build ships prerendered HTML; the dev server does not.
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);
