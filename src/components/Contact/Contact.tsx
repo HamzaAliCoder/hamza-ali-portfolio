@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import {
   FaGithub,
   FaLinkedin,
-  FaPhone,
   FaEnvelope,
   FaMapMarkerAlt,
 } from "react-icons/fa";
@@ -153,13 +152,6 @@ const Contact = () => {
               <Value href="mailto:alihamza.softeng@gmail.com">
                 alihamza.softeng@gmail.com
               </Value>
-            </InfoCard>
-            <InfoCard>
-              <IconWrapper>
-                <FaPhone />
-              </IconWrapper>
-              <Label>Phone</Label>
-              <Value href="tel:+905343359042">+44 7879389989</Value>
             </InfoCard>
             <InfoCard>
               <IconWrapper>

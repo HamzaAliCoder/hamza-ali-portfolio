@@ -197,7 +197,7 @@ const projects = [
       "A UK-focused community platform where users can ask for help or offer assistance based on categories and location. The system automatically matches seekers and helpers using a structured category and location-based system covering financial, educational, moral, and civic support.",
     image: "/2.png",
     tech: ["React", "Node.js", "MongoDB", "Express", "REST API"],
-    demoLink: null,
+    demoLink: "https://muslimshelpmuslims.co.uk",
     codeLink: null,
   },
 
