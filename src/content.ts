@@ -24,6 +24,15 @@ export const JOBS = [
     ],
   },
   {
+    dates: "Mar 2025 – Jul 2025",
+    role: "Founder and lead mentor",
+    org: "CodeSprint Bootcamp",
+    points: [
+      "Founded the bootcamp and led a group of 12 developers learning full-stack web development.",
+      "Ran coding workshops and project sessions, and mentored members through their projects.",
+    ],
+  },
+  {
     dates: "Mar 2023 – Jan 2025",
     role: "Software engineer",
     org: "AppifyTech, Lahore",
